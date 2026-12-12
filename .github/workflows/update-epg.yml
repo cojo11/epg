@@ -31,6 +31,9 @@ jobs:
       - name: Build compact TSV.GZ EPG packages
         run: python3 build_epg.py dist
 
+      - name: Build & health-check FAST-TV M3U feeds (TCL, Rakuten DE, LG DE, Combined)
+        run: python3 build_fast_m3u.py dist
+
       - name: Publish to orphan data branch (zero history bloat)
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
