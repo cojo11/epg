@@ -10,6 +10,7 @@ Erzeugt bereinigte, geprüfte M3U-Listen (nur erreichbare HTTP-200 HLS-Streams o
 """
 
 import concurrent.futures
+import html
 import json
 import os
 import re
@@ -81,13 +82,13 @@ def parse_raw_m3u(text: str):
             attrs = dict(ATTR_RE.findall(line))
             comma = line.rfind(",")
             disp = line[comma + 1 :].strip() if comma >= 0 else ""
-            name = disp or attrs.get("tvg-name", "").strip() or "Sender"
+            disp = html.unescape(disp or attrs.get("tvg-name", "").strip() or "Sender")
             cur = {
-                "name": name,
+                "name": disp,
                 "tvg_id": attrs.get("tvg-id", "").strip(),
-                "tvg_name": attrs.get("tvg-name", "").strip(),
+                "tvg_name": html.unescape(attrs.get("tvg-name", "").strip()),
                 "logo": attrs.get("tvg-logo", "").strip(),
-                "group": attrs.get("group-title", "").strip(),
+                "group": html.unescape(attrs.get("group-title", "").strip()),
                 "chno": attrs.get("tvg-chno", "").strip() or attrs.get("channel-number", "").strip(),
                 "url": "",
             }
