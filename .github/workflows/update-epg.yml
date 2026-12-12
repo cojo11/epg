@@ -32,6 +32,8 @@ jobs:
         run: python3 build_epg.py dist
 
       - name: Publish to orphan data branch (zero history bloat)
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           cd dist
           git init -b data
