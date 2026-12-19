@@ -1,0 +1,42 @@
+{
+  "generated_ms": 1797715514354,
+  "generated_utc": "2026-12-19T21:25:14Z",
+  "countries": {
+    "de": {
+      "file": "epg_de.tsv.gz",
+      "size_kb": 1209.5,
+      "channels": 679,
+      "programmes": 15485
+    },
+    "at": {
+      "file": "epg_at.tsv.gz",
+      "size_kb": 524.0,
+      "channels": 136,
+      "programmes": 4795
+    },
+    "ch": {
+      "file": "epg_ch.tsv.gz",
+      "size_kb": 1225.8,
+      "channels": 729,
+      "programmes": 21953
+    },
+    "nl": {
+      "file": "epg_nl.tsv.gz",
+      "size_kb": 324.1,
+      "channels": 157,
+      "programmes": 5409
+    },
+    "be": {
+      "file": "epg_be.tsv.gz",
+      "size_kb": 1152.1,
+      "channels": 573,
+      "programmes": 18939
+    },
+    "tr": {
+      "file": "epg_tr.tsv.gz",
+      "size_kb": 303.3,
+      "channels": 304,
+      "programmes": 9984
+    }
+  }
+}
